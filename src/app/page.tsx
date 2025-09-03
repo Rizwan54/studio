@@ -28,6 +28,11 @@ const categoryIcons: { [key: string]: React.ReactNode } = {
   Momos: <CookingPot className="h-6 w-6" />,
 };
 
+const menuColumns = [
+  ['Burgers', 'Noodle/Rice'],
+  ['Shawarma', 'Momos'],
+];
+
 export default function Home() {
   return (
     <div className="flex min-h-screen w-full flex-col bg-background">
@@ -127,27 +132,38 @@ export default function Home() {
                 offerings.
               </p>
             </div>
-            <div className="space-y-16">
-              {Object.entries(menuItems).map(([category, items]) => (
-                <div key={category}>
-                  <div className="flex items-center gap-4 mb-8">
-                    <span className="text-primary">
-                      {categoryIcons[category]}
-                    </span>
-                    <h3 className="font-headline text-3xl font-bold">
-                      {category}
-                    </h3>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-                    {items.map((item) => (
-                      <div key={item.id} className="flex justify-between items-baseline gap-4 border-b border-dashed pb-2">
-                        <h4 className="font-semibold">{item.name}</h4>
-                        <p className="font-bold text-primary whitespace-nowrap">
-                          ${item.price.toFixed(2)}
-                        </p>
+            <div className="grid lg:grid-cols-2 gap-x-12 gap-y-16">
+              {menuColumns.map((column, colIndex) => (
+                <div key={colIndex} className="space-y-16">
+                  {column.map((category) => {
+                    const items = menuItems[category];
+                    if (!items) return null;
+                    return (
+                      <div key={category}>
+                        <div className="flex items-center gap-4 mb-8">
+                          <span className="text-primary">
+                            {categoryIcons[category]}
+                          </span>
+                          <h3 className="font-headline text-3xl font-bold">
+                            {category}
+                          </h3>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                          {items.map((item) => (
+                            <div
+                              key={item.id}
+                              className="flex justify-between items-baseline gap-4 border-b border-dashed pb-2"
+                            >
+                              <h4 className="font-semibold">{item.name}</h4>
+                              <p className="font-bold text-primary whitespace-nowrap">
+                                ${item.price.toFixed(2)}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
               ))}
             </div>
