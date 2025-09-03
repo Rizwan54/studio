@@ -138,33 +138,14 @@ export default function Home() {
                       {category}
                     </h3>
                   </div>
-                  <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-8">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                     {items.map((item) => (
-                      <Card
-                        key={item.id}
-                        className="overflow-hidden transition-shadow duration-300 hover:shadow-lg"
-                      >
-                        <CardContent className="p-0">
-                          <div className="aspect-square overflow-hidden">
-                            <Image
-                              src={item.image}
-                              alt={item.name}
-                              width={400}
-                              height={400}
-                              className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-                              data-ai-hint={item.aiHint}
-                            />
-                          </div>
-                          <div className="p-4">
-                            <CardTitle className="text-lg">
-                              {item.name}
-                            </CardTitle>
-                            <p className="mt-2 text-xl font-bold text-primary">
-                              ${item.price.toFixed(2)}
-                            </p>
-                          </div>
-                        </CardContent>
-                      </Card>
+                      <div key={item.id} className="flex justify-between items-baseline gap-4 border-b border-dashed pb-2">
+                        <h4 className="font-semibold">{item.name}</h4>
+                        <p className="font-bold text-primary whitespace-nowrap">
+                          ${item.price.toFixed(2)}
+                        </p>
+                      </div>
                     ))}
                   </div>
                 </div>
