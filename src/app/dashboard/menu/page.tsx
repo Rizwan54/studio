@@ -91,24 +91,13 @@ const MenuForm = ({ item }: { item?: MenuItem }) => (
         className="col-span-3"
       />
     </div>
-    <div className="grid grid-cols-4 items-center gap-4">
-      <Label htmlFor="stock" className="text-right">
-        Stock
-      </Label>
-      <Input
-        id="stock"
-        type="number"
-        defaultValue={item?.stock}
-        className="col-span-3"
-      />
-    </div>
   </div>
 );
 
 export default function MenuPage() {
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 10;
+  const itemsPerPage = 5;
 
   const categories = ['all', ...Object.keys(allMenuItems.reduce((acc, item) => {
     acc[item.category] = true;
@@ -202,7 +191,6 @@ export default function MenuPage() {
                 <TableHead>Name</TableHead>
                 <TableHead>Category</TableHead>
                 <TableHead className="hidden md:table-cell">Price</TableHead>
-                <TableHead className="hidden md:table-cell">Stock</TableHead>
                 <TableHead>
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -217,13 +205,6 @@ export default function MenuPage() {
                   </TableCell>
                   <TableCell className="hidden md:table-cell">
                     ${item.price.toFixed(2)}
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell">
-                    {item.stock > 0 ? (
-                      item.stock
-                    ) : (
-                      <Badge variant="destructive">Out of Stock</Badge>
-                    )}
                   </TableCell>
                   <TableCell>
                     <Sheet>
