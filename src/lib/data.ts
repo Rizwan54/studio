@@ -1,0 +1,79 @@
+export type MenuItem = {
+  id: number;
+  name: string;
+  price: number;
+  image: string;
+  category: string;
+  stock: number;
+  aiHint: string;
+};
+
+export type Order = {
+  id: string;
+  customerName: string;
+  items: string;
+  total: number;
+  status: 'Pending' | 'Preparing' | 'Ready' | 'Completed' | 'Cancelled';
+  date: string;
+};
+
+export const menuItems: { [category: string]: Omit<MenuItem, 'category'>[] } = {
+  Burgers: [
+    { id: 1, name: 'Classic Beef Burger', price: 9.99, image: 'https://picsum.photos/400/400?random=1', stock: 50, aiHint: 'beef burger' },
+    { id: 2, name: 'Spicy Chicken Burger', price: 10.99, image: 'https://picsum.photos/400/400?random=2', stock: 40, aiHint: 'chicken burger' },
+    { id: 3, name: 'Veggie Delight Burger', price: 8.99, image: 'https://picsum.photos/400/400?random=3', stock: 60, aiHint: 'veggie burger' },
+  ],
+  'Noodle/Rice': [
+    { id: 4, name: 'Pad Thai Noodles', price: 12.50, image: 'https://picsum.photos/400/400?random=4', stock: 35, aiHint: 'pad thai' },
+    { id: 5, name: 'Chicken Fried Rice', price: 11.00, image: 'https://picsum.photos/400/400?random=5', stock: 45, aiHint: 'fried rice' },
+    { id: 6, name: 'Spicy Ramen Bowl', price: 13.00, image: 'https://picsum.photos/400/400?random=6', stock: 30, aiHint: 'ramen bowl' },
+  ],
+  Shawarma: [
+    { id: 7, name: 'Chicken Shawarma Wrap', price: 8.50, image: 'https://picsum.photos/400/400?random=7', stock: 70, aiHint: 'chicken shawarma' },
+    { id: 8, name: 'Beef Shawarma Platter', price: 14.00, image: 'https://picsum.photos/400/400?random=8', stock: 25, aiHint: 'beef shawarma' },
+  ],
+  Momos: [
+    { id: 9, name: 'Steamed Chicken Momos', price: 7.99, image: 'https://picsum.photos/400/400?random=9', stock: 80, aiHint: 'steamed momos' },
+    { id: 10, name: 'Pan-Fried Veg Momos', price: 7.99, image: 'https://picsum.photos/400/400?random=10', stock: 75, aiHint: 'fried momos' },
+  ],
+};
+
+export const allMenuItems: MenuItem[] = Object.entries(menuItems).flatMap(([category, items]) => 
+  items.map(item => ({ ...item, category }))
+);
+
+export const popularCombos = [
+    { name: 'Burger Bliss', items: ['Classic Beef Burger', 'Fries', 'Coke'], price: 14.99, image: 'https://picsum.photos/600/400?random=11', aiHint: 'burger combo' },
+    { name: 'Noodle Nirvana', items: ['Pad Thai Noodles', 'Spring Rolls'], price: 16.99, image: 'https://picsum.photos/600/400?random=12', aiHint: 'noodle combo' },
+    { name: 'Momo Madness', items: ['Steamed Chicken Momos', 'Iced Tea'], price: 10.99, image: 'https://picsum.photos/600/400?random=13', aiHint: 'momo combo' },
+];
+
+export const salesData = [
+  { name: 'Mon', sales: 4000 },
+  { name: 'Tue', sales: 3000 },
+  { name: 'Wed', sales: 2000 },
+  { name: 'Thu', sales: 2780 },
+  { name: 'Fri', sales: 1890 },
+  { name: 'Sat', sales: 2390 },
+  { name: 'Sun', sales: 3490 },
+];
+
+export const activeOrders: Order[] = [
+    { id: 'ORD001', customerName: 'Alice Johnson', items: 'Classic Beef Burger, Coke', total: 12.98, status: 'Preparing', date: '2023-10-27' },
+    { id: 'ORD002', customerName: 'Bob Williams', items: 'Pad Thai Noodles', total: 12.50, status: 'Pending', date: '2023-10-27' },
+    { id: 'ORD003', customerName: 'Charlie Brown', items: 'Steamed Chicken Momos x2', total: 15.98, status: 'Ready', date: '2023-10-27' },
+];
+
+export const orderHistory: Order[] = [
+    { id: 'ORD004', customerName: 'Diana Prince', items: 'Veggie Delight Burger', total: 8.99, status: 'Completed', date: '2023-10-26' },
+    { id: 'ORD005', customerName: 'Ethan Hunt', items: 'Chicken Fried Rice', total: 11.00, status: 'Completed', date: '2023-10-26' },
+    { id: 'ORD006', customerName: 'Fiona Glenanne', items: 'Chicken Shawarma Wrap', total: 8.50, status: 'Cancelled', date: '2023-10-25' },
+    { id: 'ORD007', customerName: 'George Costanza', items: 'Spicy Ramen Bowl, Iced Tea', total: 15.50, status: 'Completed', date: '2023-10-25' },
+];
+
+export const calendarSales: { [date: string]: { sales: number; trend: number } } = {
+  '2024-07-15': { sales: 1250.50, trend: 15.5 },
+  '2024-07-16': { sales: 1400.00, trend: 12.0 },
+  '2024-07-17': { sales: 1100.75, trend: -21.4 },
+  '2024-07-22': { sales: 1800.00, trend: 25.0 },
+};
