@@ -8,10 +8,17 @@ export type MenuItem = {
   aiHint: string;
 };
 
+export type OrderItem = {
+  id: number;
+  name: string;
+  quantity: number;
+  price: number;
+};
+
 export type Order = {
   id: string;
   customerName: string;
-  items: string;
+  items: OrderItem[];
   total: number;
   status: 'Pending' | 'Preparing' | 'Ready' | 'Completed' | 'Cancelled';
   date: string;
@@ -59,16 +66,16 @@ export const salesData = [
 ];
 
 export const activeOrders: Order[] = [
-    { id: 'ORD001', customerName: 'Alice Johnson', items: 'Classic Beef Burger, Coke', total: 12.98, status: 'Preparing', date: '2023-10-27' },
-    { id: 'ORD002', customerName: 'Bob Williams', items: 'Pad Thai Noodles', total: 12.50, status: 'Pending', date: '2023-10-27' },
-    { id: 'ORD003', customerName: 'Charlie Brown', items: 'Steamed Chicken Momos x2', total: 15.98, status: 'Ready', date: '2023-10-27' },
+    { id: 'ORD001', customerName: 'Alice Johnson', items: [{id: 1, name: 'Classic Beef Burger', quantity: 1, price: 9.99}, {id: 11, name: 'Coke', quantity: 1, price: 2.99}], total: 12.98, status: 'Preparing', date: '2023-10-27' },
+    { id: 'ORD002', customerName: 'Bob Williams', items: [{id: 4, name: 'Pad Thai Noodles', quantity: 1, price: 12.50}], total: 12.50, status: 'Pending', date: '2023-10-27' },
+    { id: 'ORD003', customerName: 'Charlie Brown', items: [{id: 9, name: 'Steamed Chicken Momos', quantity: 2, price: 7.99}], total: 15.98, status: 'Ready', date: '2023-10-27' },
 ];
 
 export const orderHistory: Order[] = [
-    { id: 'ORD004', customerName: 'Diana Prince', items: 'Veggie Delight Burger', total: 8.99, status: 'Completed', date: '2023-10-26' },
-    { id: 'ORD005', customerName: 'Ethan Hunt', items: 'Chicken Fried Rice', total: 11.00, status: 'Completed', date: '2023-10-26' },
-    { id: 'ORD006', customerName: 'Fiona Glenanne', items: 'Chicken Shawarma Wrap', total: 8.50, status: 'Cancelled', date: '2023-10-25' },
-    { id: 'ORD007', customerName: 'George Costanza', items: 'Spicy Ramen Bowl, Iced Tea', total: 15.50, status: 'Completed', date: '2023-10-25' },
+    { id: 'ORD004', customerName: 'Diana Prince', items: [{id: 3, name: 'Veggie Delight Burger', quantity: 1, price: 8.99}], total: 8.99, status: 'Completed', date: '2023-10-26' },
+    { id: 'ORD005', customerName: 'Ethan Hunt', items: [{id: 5, name: 'Chicken Fried Rice', quantity: 1, price: 11.00}], total: 11.00, status: 'Completed', date: '2023-10-26' },
+    { id: 'ORD006', customerName: 'Fiona Glenanne', items: [{id: 7, name: 'Chicken Shawarma Wrap', quantity: 1, price: 8.50}], total: 8.50, status: 'Cancelled', date: '2023-10-25' },
+    { id: 'ORD007', customerName: 'George Costanza', items: [{id: 6, name: 'Spicy Ramen Bowl', quantity: 1, price: 13.00}, {id: 12, name: 'Iced Tea', quantity: 1, price: 2.50}], total: 15.50, status: 'Completed', date: '2023-10-25' },
 ];
 
 export const calendarSales: { [date: string]: { sales: number; trend: number } } = {

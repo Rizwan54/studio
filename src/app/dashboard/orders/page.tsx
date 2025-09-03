@@ -1,3 +1,5 @@
+"use client";
+
 import { Badge } from '@/components/ui/badge';
 import {
   Card,
@@ -24,6 +26,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Eye } from 'lucide-react';
+import { format } from 'date-fns';
 
 const statusColors: { [key in Order['status']]: string } = {
   Pending: 'bg-yellow-500/20 text-yellow-700 border-yellow-500/30',
@@ -33,25 +45,66 @@ const statusColors: { [key in Order['status']]: string } = {
   Cancelled: 'bg-red-500/20 text-red-700 border-red-500/30',
 };
 
+const OrderDetailsModal = ({ order }: { order: Order }) => (
+  <Dialog>
+    <DialogTrigger asChild>
+      <Button variant="ghost" size="icon">
+        <Eye className="h-4 w-4" />
+      </Button>
+    </DialogTrigger>
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>Order Details</DialogTitle>
+      </DialogHeader>
+      <div>
+        <div className="mb-4">
+          <p><strong>Order ID:</strong> {order.id}</p>
+          <p><strong>Customer:</strong> {order.customerName}</p>
+          <p><strong>Date:</strong> {format(new Date(order.date), 'MMMM dd, yyyy')}</p>
+          <p><strong>Total:</strong> ${order.total.toFixed(2)}</p>
+        </div>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Item</TableHead>
+              <TableHead className="text-right">Quantity</TableHead>
+              <TableHead className="text-right">Price</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {order.items.map((item) => (
+              <TableRow key={item.id}>
+                <TableCell>{item.name}</TableCell>
+                <TableCell className="text-right">{item.quantity}</TableCell>
+                <TableCell className="text-right">${item.price.toFixed(2)}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </DialogContent>
+  </Dialog>
+);
+
+
 const OrderTable = ({ orders, isHistory = false }: { orders: Order[], isHistory?: boolean }) => (
   <CardContent>
     <Table>
       <TableHeader>
         <TableRow>
           <TableHead>Order ID</TableHead>
-          <TableHead>Customer</TableHead>
-          <TableHead className="hidden md:table-cell">Items</TableHead>
-          <TableHead className="hidden md:table-cell">Total</TableHead>
+          <TableHead>Date</TableHead>
+          <TableHead>Total</TableHead>
           <TableHead>Status</TableHead>
+          <TableHead><span className="sr-only">Details</span></TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {orders.map((order) => (
           <TableRow key={order.id}>
             <TableCell className="font-medium">{order.id}</TableCell>
-            <TableCell>{order.customerName}</TableCell>
-            <TableCell className="hidden md:table-cell">{order.items}</TableCell>
-            <TableCell className="hidden md:table-cell">${order.total.toFixed(2)}</TableCell>
+            <TableCell>{format(new Date(order.date), 'dd/MM/yyyy')}</TableCell>
+            <TableCell>${order.total.toFixed(2)}</TableCell>
             <TableCell>
               {isHistory ? (
                 <Badge variant="outline" className={cn(statusColors[order.status])}>
@@ -70,6 +123,9 @@ const OrderTable = ({ orders, isHistory = false }: { orders: Order[], isHistory?
                     </SelectContent>
                   </Select>
               )}
+            </TableCell>
+             <TableCell>
+              <OrderDetailsModal order={order} />
             </TableCell>
           </TableRow>
         ))}
