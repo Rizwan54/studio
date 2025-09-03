@@ -1,4 +1,6 @@
-import Image from 'next/image';
+"use client";
+
+import { useState } from 'react';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -33,7 +35,7 @@ import {
   SheetTitle,
   SheetTrigger,
   SheetFooter,
-  SheetClose
+  SheetClose,
 } from '@/components/ui/sheet';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -44,6 +46,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from '@/components/ui/pagination';
 
 const MenuForm = ({ item }: { item?: MenuItem }) => (
   <div className="grid gap-4 py-4">
@@ -73,18 +84,55 @@ const MenuForm = ({ item }: { item?: MenuItem }) => (
       <Label htmlFor="price" className="text-right">
         Price
       </Label>
-      <Input id="price" type="number" defaultValue={item?.price} className="col-span-3" />
+      <Input
+        id="price"
+        type="number"
+        defaultValue={item?.price}
+        className="col-span-3"
+      />
     </div>
-     <div className="grid grid-cols-4 items-center gap-4">
+    <div className="grid grid-cols-4 items-center gap-4">
       <Label htmlFor="stock" className="text-right">
         Stock
       </Label>
-      <Input id="stock" type="number" defaultValue={item?.stock} className="col-span-3" />
+      <Input
+        id="stock"
+        type="number"
+        defaultValue={item?.stock}
+        className="col-span-3"
+      />
     </div>
   </div>
 );
 
 export default function MenuPage() {
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 10;
+
+  const categories = ['all', ...Object.keys(allMenuItems.reduce((acc, item) => {
+    acc[item.category] = true;
+    return acc;
+  }, {} as Record<string, boolean>))];
+
+  const filteredItems =
+    categoryFilter === 'all'
+      ? allMenuItems
+      : allMenuItems.filter((item) => item.category === categoryFilter);
+
+  const totalPages = Math.ceil(filteredItems.length / itemsPerPage);
+  const paginatedItems = filteredItems.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  const handlePageChange = (page: number) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
+
+
   return (
     <div className="py-8">
       <div className="flex items-center justify-between mb-8">
@@ -94,46 +142,63 @@ export default function MenuPage() {
             Add, edit, and manage your cafe's menu items.
           </p>
         </div>
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button size="sm" className="gap-1">
-              <PlusCircle className="h-3.5 w-3.5" />
-              <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
-                Add Item
-              </span>
-            </Button>
-          </SheetTrigger>
-          <SheetContent>
-            <SheetHeader>
-              <SheetTitle className="font-headline">Add New Menu Item</SheetTitle>
-              <SheetDescription>
-                Fill in the details for the new menu item.
-              </SheetDescription>
-            </SheetHeader>
-            <MenuForm />
-            <SheetFooter>
-              <SheetClose asChild>
-                <Button variant="outline">Cancel</Button>
-              </SheetClose>
-              <Button type="submit">Save changes</Button>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
+        <div className="flex items-center gap-2">
+           <Sheet>
+            <SheetTrigger asChild>
+              <Button size="sm" className="gap-1">
+                <PlusCircle className="h-3.5 w-3.5" />
+                <span className="sr-only sm:not-sr-only sm:whitespace-nowrap">
+                  Add Item
+                </span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent>
+              <SheetHeader>
+                <SheetTitle className="font-headline">
+                  Add New Menu Item
+                </SheetTitle>
+                <SheetDescription>
+                  Fill in the details for the new menu item.
+                </SheetDescription>
+              </SheetHeader>
+              <MenuForm />
+              <SheetFooter>
+                <SheetClose asChild>
+                  <Button variant="outline">Cancel</Button>
+                </SheetClose>
+                <Button type="submit">Save changes</Button>
+              </SheetFooter>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>Menu Items</CardTitle>
-          <CardDescription>
-            A list of all products in your cafe.
-          </CardDescription>
+          <div className="flex justify-between items-center">
+            <div>
+              <CardTitle>Menu Items</CardTitle>
+              <CardDescription>
+                A list of all products in your cafe.
+              </CardDescription>
+            </div>
+            <Select onValueChange={setCategoryFilter} defaultValue="all">
+              <SelectTrigger className="w-48">
+                <SelectValue placeholder="Filter by category" />
+              </SelectTrigger>
+              <SelectContent>
+                {categories.map((category) => (
+                  <SelectItem key={category} value={category} className="capitalize">
+                    {category === 'all' ? 'All Categories' : category}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="hidden w-[100px] sm:table-cell">
-                  <span className="sr-only">Image</span>
-                </TableHead>
                 <TableHead>Name</TableHead>
                 <TableHead>Category</TableHead>
                 <TableHead className="hidden md:table-cell">Price</TableHead>
@@ -144,18 +209,8 @@ export default function MenuPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {allMenuItems.map((item) => (
+              {paginatedItems.map((item) => (
                 <TableRow key={item.id}>
-                  <TableCell className="hidden sm:table-cell">
-                    <Image
-                      alt={item.name}
-                      className="aspect-square rounded-md object-cover"
-                      height="64"
-                      src={item.image}
-                      width="64"
-                      data-ai-hint={item.aiHint}
-                    />
-                  </TableCell>
                   <TableCell className="font-medium">{item.name}</TableCell>
                   <TableCell>
                     <Badge variant="outline">{item.category}</Badge>
@@ -174,7 +229,11 @@ export default function MenuPage() {
                     <Sheet>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button aria-haspopup="true" size="icon" variant="ghost">
+                          <Button
+                            aria-haspopup="true"
+                            size="icon"
+                            variant="ghost"
+                          >
                             <MoreHorizontal className="h-4 w-4" />
                             <span className="sr-only">Toggle menu</span>
                           </Button>
@@ -191,7 +250,9 @@ export default function MenuPage() {
                       </DropdownMenu>
                       <SheetContent>
                         <SheetHeader>
-                          <SheetTitle className="font-headline">Edit Menu Item</SheetTitle>
+                          <SheetTitle className="font-headline">
+                            Edit Menu Item
+                          </SheetTitle>
                           <SheetDescription>
                             Make changes to your menu item here.
                           </SheetDescription>
@@ -211,6 +272,50 @@ export default function MenuPage() {
             </TableBody>
           </Table>
         </CardContent>
+          {totalPages > 1 && (
+          <div className="p-4 border-t">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageChange(currentPage - 1);
+                    }}
+                    className={currentPage === 1 ? 'pointer-events-none text-muted-foreground' : ''}
+                  />
+                </PaginationItem>
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+                  (page) => (
+                    <PaginationItem key={page}>
+                      <PaginationLink
+                        href="#"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handlePageChange(page);
+                        }}
+                        isActive={currentPage === page}
+                      >
+                        {page}
+                      </PaginationLink>
+                    </PaginationItem>
+                  )
+                )}
+                <PaginationItem>
+                  <PaginationNext
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageChange(currentPage + 1);
+                    }}
+                     className={currentPage === totalPages ? 'pointer-events-none text-muted-foreground' : ''}
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        )}
       </Card>
     </div>
   );
