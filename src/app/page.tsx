@@ -18,7 +18,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { menuItems, popularCombos } from '@/lib/data';
+import { menuItems } from '@/lib/data';
 import Logo from '@/components/logo';
 
 const categoryIcons: { [key: string]: React.ReactNode } = {
@@ -29,8 +29,8 @@ const categoryIcons: { [key: string]: React.ReactNode } = {
 };
 
 const menuColumns = [
-  ['Burgers', 'Noodle/Rice'],
-  ['Shawarma', 'Momos'],
+  ['Burgers', 'Shawarma'],
+  ['Noodle/Rice', 'Momos'],
 ];
 
 export default function Home() {
@@ -64,59 +64,6 @@ export default function Home() {
                   Explore Menu <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="popular-combos"
-          className="py-12 sm:py-20 bg-secondary/50"
-        >
-          <div className="container">
-            <div className="mb-12 text-center">
-              <h2 className="font-headline text-3xl font-bold sm:text-4xl">
-                <Sparkles className="mr-3 inline-block h-8 w-8 text-accent" />
-                Chef's Popular Combos
-              </h2>
-              <p className="mt-4 text-muted-foreground md:text-lg">
-                AI-powered suggestions for the most loved combinations at our
-                cafe.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {popularCombos.map((combo, index) => (
-                <Card
-                  key={index}
-                  className="transform-gpu transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
-                >
-                  <CardHeader>
-                    <div className="aspect-video overflow-hidden rounded-md">
-                      <Image
-                        src={combo.image}
-                        alt={combo.name}
-                        width={600}
-                        height={400}
-                        className="h-full w-full object-cover"
-                        data-ai-hint={combo.aiHint}
-                      />
-                    </div>
-                  </CardHeader>
-                  <CardContent>
-                    <CardTitle className="font-headline text-2xl">
-                      {combo.name}
-                    </CardTitle>
-                    <p className="mt-2 text-muted-foreground">
-                      {combo.items.join(' + ')}
-                    </p>
-                  </CardContent>
-                  <CardFooter className="flex justify-between items-center">
-                    <p className="text-xl font-bold text-primary">
-                      ${combo.price.toFixed(2)}
-                    </p>
-                    <Button>Add to Cart</Button>
-                  </CardFooter>
-                </Card>
-              ))}
             </div>
           </div>
         </section>
