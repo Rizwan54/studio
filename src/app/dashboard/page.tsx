@@ -1,3 +1,5 @@
+"use client";
+
 import { DollarSign, ShoppingCart, Sparkles, Users } from 'lucide-react';
 import {
   Card,
