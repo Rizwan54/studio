@@ -2,22 +2,11 @@ import {
   ArrowRight,
   CookingPot,
   Sandwich,
-  Sparkles,
   Utensils,
   UtensilsCrossed,
 } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { menuItems } from '@/lib/data';
 import Logo from '@/components/logo';
 
@@ -48,7 +37,7 @@ export default function Home() {
         </div>
       </header>
       <main className="flex-1">
-        <section className="py-20 text-center sm:py-32">
+        <section className="bg-secondary/30 py-20 text-center sm:py-32">
           <div className="container">
             <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
               Your Cozy Corner, Perfected.
@@ -117,7 +106,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="bg-secondary/50">
+      <footer className="bg-muted/50">
         <div className="container py-8 text-center text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Cafe Central. All rights reserved.</p>
         </div>
