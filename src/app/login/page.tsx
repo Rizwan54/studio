@@ -2,6 +2,7 @@
 "use client";
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -24,12 +25,30 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4">
-      <div className="w-full max-w-sm">
-        <div className="flex justify-center mb-6">
-          <Logo />
+    <div className="w-full min-h-screen grid grid-cols-1 lg:grid-cols-2">
+       <div className="relative hidden lg:flex flex-col items-center justify-center bg-background p-10 text-white">
+        <Image
+          src="https://picsum.photos/1200/1800"
+          alt="Cafe interior"
+          fill
+          className="object-cover"
+          data-ai-hint="cafe interior"
+        />
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10 text-center">
+            <div className="mb-4">
+                <Logo />
+            </div>
+            <h1 className="font-headline text-4xl font-bold">
+                Welcome to Cafe Central
+            </h1>
+            <p className="text-lg text-muted-foreground mt-2">
+                Your cozy corner, perfected.
+            </p>
         </div>
-        <Card>
+      </div>
+      <div className="flex items-center justify-center p-6">
+        <Card className="w-full max-w-sm mx-auto">
           <CardHeader className="text-center space-y-2">
             <CardTitle className="font-headline text-2xl">
               Admin Portal
