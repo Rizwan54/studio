@@ -111,7 +111,7 @@ export default function TakeOrderPage() {
                        <div key={item.id} className="flex items-center justify-between p-3 rounded-lg bg-card border cursor-pointer hover:bg-secondary/50 transition-colors" onClick={() => addToOrder(item)}>
                           <div>
                             <p className="font-semibold text-sm">{item.name}</p>
-                            <p className="text-xs text-muted-foreground">${item.price.toFixed(2)}</p>
+                            <p className="text-xs text-muted-foreground">₹{item.price.toFixed(2)}</p>
                           </div>
                           <Button size="icon" variant="ghost" className="h-8 w-8">
                             <PlusCircle className="h-5 w-5 text-primary" />
@@ -143,7 +143,7 @@ export default function TakeOrderPage() {
                     <div key={item.id} className="flex items-center gap-4 text-sm">
                       <div className="flex-grow">
                         <p className="font-semibold">{item.name}</p>
-                        <p className="text-xs text-muted-foreground">${item.price.toFixed(2)}</p>
+                        <p className="text-xs text-muted-foreground">₹{item.price.toFixed(2)}</p>
                       </div>
                       <div className="flex items-center gap-2">
                          <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
@@ -154,7 +154,7 @@ export default function TakeOrderPage() {
                           <PlusCircle className="h-4 w-4" />
                         </Button>
                       </div>
-                       <p className="font-bold w-14 text-right">${(item.price * item.quantity).toFixed(2)}</p>
+                       <p className="font-bold w-14 text-right">₹{(item.price * item.quantity).toFixed(2)}</p>
                        <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => updateQuantity(item.id, 0)}>
                           <X className="h-4 w-4" />
                         </Button>
@@ -180,7 +180,7 @@ export default function TakeOrderPage() {
             </div>
              <div className="w-full flex justify-between items-center font-bold text-lg">
                 <span>Total</span>
-                <span>${orderTotal.toFixed(2)}</span>
+                <span>₹{orderTotal.toFixed(2)}</span>
             </div>
              <div className="w-full grid grid-cols-2 gap-2">
                 <Button variant="outline" onClick={clearOrder} disabled={orderItems.length === 0}>Clear</Button>

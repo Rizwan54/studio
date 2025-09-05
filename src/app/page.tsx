@@ -90,7 +90,7 @@ export default function Home() {
                             >
                               <h4 className="font-semibold">{item.name}</h4>
                               <p className="font-bold text-primary whitespace-nowrap">
-                                ${item.price.toFixed(2)}
+                                ₹{item.price.toFixed(2)}
                               </p>
                             </div>
                           ))}

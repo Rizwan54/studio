@@ -105,8 +105,8 @@ export default function ReportPage() {
                 <TableRow key={item.id}>
                   <TableCell className="font-medium">{item.name}</TableCell>
                   <TableCell className="text-center">{item.quantity}</TableCell>
-                  <TableCell className="text-right">${item.price.toFixed(2)}</TableCell>
-                  <TableCell className="text-right">${(item.price * item.quantity).toFixed(2)}</TableCell>
+                  <TableCell className="text-right">₹{item.price.toFixed(2)}</TableCell>
+                  <TableCell className="text-right">₹{(item.price * item.quantity).toFixed(2)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -116,15 +116,15 @@ export default function ReportPage() {
             <div className="grid gap-2 text-right w-[250px]">
                 <div className="flex items-center justify-between gap-4">
                     <span className="text-muted-foreground">Subtotal</span>
-                    <span className="font-medium">${order.total.toFixed(2)}</span>
+                    <span className="font-medium">₹{order.total.toFixed(2)}</span>
                 </div>
                  <div className="flex items-center justify-between gap-4">
                     <span className="text-muted-foreground">Taxes</span>
-                    <span className="font-medium">$0.00</span>
+                    <span className="font-medium">₹0.00</span>
                 </div>
                  <div className="flex items-center justify-between gap-4 font-bold text-lg">
                     <span>Total</span>
-                    <span>${order.total.toFixed(2)}</span>
+                    <span>₹{order.total.toFixed(2)}</span>
                 </div>
             </div>
           </div>
