@@ -23,12 +23,19 @@ export default function CalendarPage() {
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardContent className="p-0 flex justify-center">
+          <CardContent className="p-0">
             <Calendar
               mode="single"
               selected={date}
               onSelect={setDate}
-              className="w-full"
+              className="p-0 w-full"
+              classNames={{
+                root: "w-full border-0",
+                month: "w-full",
+                table: "w-full",
+                head_row: "w-full",
+                row: "w-full",
+              }}
               modifiers={{
                 highlighted: Object.keys(calendarSales).map(d => new Date(d)),
               }}
