@@ -172,7 +172,7 @@ export default function OrdersPage() {
                     <Badge variant={order.type === 'Online' ? 'default' : 'secondary'}>{order.type}</Badge>
                   </TableCell>
                   <TableCell>{format(new Date(order.date), 'dd/MM/yyyy')}</TableCell>
-                  <TableCell>₹{order.total.toFixed(2)}</TableCell>
+                  <TableCell>{order.total.toFixed(2)}</TableCell>
                   <TableCell>
                     <OrderActions order={order} />
                   </TableCell>

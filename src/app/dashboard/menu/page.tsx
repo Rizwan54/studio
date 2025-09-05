@@ -205,7 +205,7 @@ export default function MenuPage() {
                     <Badge variant="outline">{item.category}</Badge>
                   </TableCell>
                   <TableCell className="hidden md:table-cell">
-                    ₹{item.price.toFixed(2)}
+                    {item.price.toFixed(2)}
                   </TableCell>
                   <TableCell>
                     <Sheet>

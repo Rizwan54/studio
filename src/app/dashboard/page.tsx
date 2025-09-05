@@ -78,9 +78,9 @@ export default function Dashboard() {
 
   const getLabelFormatter = (value: number) => {
      if (value > 1000) {
-        return `₹${(value / 1000).toFixed(1)}k`;
+        return `${(value / 1000).toFixed(1)}k`;
      }
-     return `₹${value}`;
+     return `${value}`;
   }
 
 
@@ -122,7 +122,7 @@ export default function Dashboard() {
               <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-              <div className="text-2xl font-bold">₹19.25</div>
+              <div className="text-2xl font-bold">19.25</div>
               <p className="text-xs text-muted-foreground">+5.2% from last month</p>
           </CardContent>
           </Card>
@@ -184,7 +184,7 @@ export default function Dashboard() {
                           tickLine={false}
                           axisLine={false}
                           tickMargin={10}
-                          tickFormatter={(value) => `₹${value / 1000}k`}
+                          tickFormatter={(value) => `${value / 1000}k`}
                         />
                         <Tooltip
                           cursor={false}
@@ -219,7 +219,7 @@ export default function Dashboard() {
                             </div>
                             <div>
                                 <p className="text-sm text-muted-foreground">Today's Sales</p>
-                                <p className="font-bold text-xl">₹{todaysData.sales.toFixed(2)}</p>
+                                <p className="font-bold text-xl">{todaysData.sales.toFixed(2)}</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-4">
