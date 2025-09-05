@@ -1,6 +1,7 @@
+
 "use client";
 
-import { DollarSign, ShoppingCart, Sparkles, Users } from 'lucide-react';
+import { DollarSign, ShoppingCart, Users, Wallet } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -14,7 +15,7 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import { popularCombos, salesData } from '@/lib/data';
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, LabelList } from 'recharts';
 import type { ChartConfig } from '@/components/ui/chart';
 import Image from 'next/image';
 
@@ -29,13 +30,13 @@ export default function Dashboard() {
   return (
     <div className="flex flex-col gap-8 py-8">
       <div>
-        <h1 className="font-headline text-3xl font-bold">Dashboard Overview</h1>
+        <h1 className="font-headline text-3xl font-bold">Dashboard</h1>
         <p className="text-muted-foreground">
           Here's a snapshot of your cafe's performance.
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
@@ -46,7 +47,7 @@ export default function Dashboard() {
           <CardContent>
             <div className="text-2xl font-bold">$1,890.50</div>
             <p className="text-xs text-muted-foreground">
-              +20.1% from last day
+              +20.1% from yesterday
             </p>
           </CardContent>
         </Card>
@@ -58,7 +59,7 @@ export default function Dashboard() {
           <CardContent>
             <div className="text-2xl font-bold">+235</div>
             <p className="text-xs text-muted-foreground">
-              +18.1% from last day
+              +18.1% from yesterday
             </p>
           </CardContent>
         </Card>
@@ -69,72 +70,102 @@ export default function Dashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">+52</div>
-            <p className="text-xs text-muted-foreground">+12% from last day</p>
+            <p className="text-xs text-muted-foreground">+12% from yesterday</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Avg. Order Value</CardTitle>
+            <Wallet className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">$8.04</div>
+            <p className="text-xs text-muted-foreground">+5.2% from yesterday</p>
           </CardContent>
         </Card>
       </div>
-
-      <div className="grid gap-8 lg:grid-cols-5">
+      
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Card className="lg:col-span-3">
           <CardHeader>
-            <CardTitle className="font-headline">Daily Sales Report</CardTitle>
+            <CardTitle className="font-headline">Weekly Sales Report</CardTitle>
             <CardDescription>
               A visual summary of sales over the past week.
             </CardDescription>
           </CardHeader>
-          <CardContent>
-            <ChartContainer config={chartConfig} className="h-[300px] w-full">
-              <BarChart accessibilityLayer data={salesData}>
+          <CardContent className="pl-2">
+             <ChartContainer config={chartConfig} className="h-[350px] w-full">
+              <BarChart
+                accessibilityLayer
+                data={salesData}
+                margin={{ top: 20, left: 10, right: 10, bottom: 10 }}
+              >
                 <CartesianGrid vertical={false} />
                 <XAxis
                   dataKey="name"
                   tickLine={false}
                   tickMargin={10}
                   axisLine={false}
+                  tickFormatter={(value) => value.slice(0, 3)}
+                />
+                 <YAxis
+                  tickLine={false}
+                  axisLine={false}
+                  tickMargin={10}
+                  tickFormatter={(value) => `$${value / 1000}k`}
                 />
                 <ChartTooltip
                   cursor={false}
                   content={<ChartTooltipContent indicator="dot" />}
                 />
-                <Bar dataKey="sales" fill="var(--color-sales)" radius={8} />
+                <Bar dataKey="sales" fill="var(--color-sales)" radius={[8, 8, 0, 0]}>
+                    <LabelList 
+                        dataKey="sales" 
+                        position="top" 
+                        offset={10} 
+                        formatter={(value: number) => `$${value.toLocaleString()}`}
+                        className="fill-foreground font-medium text-xs"
+                    />
+                </Bar>
               </BarChart>
             </ChartContainer>
           </CardContent>
         </Card>
+      </div>
 
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle className="font-headline flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-accent" />
-              Popular Combo Suggestions
-            </CardTitle>
-            <CardDescription>
-              AI-powered recommendations to boost your sales.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {popularCombos.slice(0, 3).map((combo) => (
-                <div key={combo.name} className="flex items-center gap-4">
-                  <Image
+       <div>
+        <h2 className="font-headline text-2xl font-bold">Popular Combos</h2>
+        <p className="text-muted-foreground">
+            Boost sales with these AI-powered recommendations.
+        </p>
+      </div>
+
+       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {popularCombos.map((combo) => (
+          <Card key={combo.name} className="overflow-hidden group">
+             <div className="relative h-48 w-full">
+                <Image
                     src={combo.image}
                     alt={combo.name}
-                    width={64}
-                    height={64}
-                    className="h-16 w-16 rounded-md object-cover"
+                    fill
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
                     data-ai-hint={combo.aiHint}
-                  />
-                  <div className="flex-1">
-                    <p className="font-semibold">{combo.name}</p>
-                    <p className="text-sm text-muted-foreground">
-                      ${combo.price}
-                    </p>
-                  </div>
-                </div>
-              ))}
+                />
             </div>
-          </CardContent>
-        </Card>
+            <CardHeader>
+              <CardTitle className="font-headline text-xl">{combo.name}</CardTitle>
+               <CardDescription>{combo.items.join(' + ')}</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <div className="flex justify-between items-center">
+                    <p className="text-2xl font-bold text-primary">${combo.price.toFixed(2)}</p>
+                    <button className="px-4 py-2 text-sm font-semibold text-primary-foreground bg-primary rounded-md hover:bg-primary/90 transition-colors">
+                        Add to Order
+                    </button>
+                </div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </div>
   );
