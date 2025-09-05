@@ -22,15 +22,14 @@ export default function CalendarPage() {
       </p>
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardContent className="p-0">
+        <div className="lg:col-span-2">
             <Calendar
               mode="single"
               selected={date}
               onSelect={setDate}
               className="p-0 w-full"
               classNames={{
-                root: "w-full border-0",
+                root: "w-full border rounded-md",
                 month: "w-full",
                 table: "w-full",
                 head_row: "w-full",
@@ -43,8 +42,7 @@ export default function CalendarPage() {
                 highlighted: 'bg-primary/20 text-primary-foreground rounded-full',
               }}
             />
-          </CardContent>
-        </Card>
+        </div>
 
         <Card className="lg:col-span-1">
           <CardHeader>
