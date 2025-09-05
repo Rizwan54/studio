@@ -8,8 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription }
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
-import Image from 'next/image';
 
 type OrderItem = MenuItemType & { quantity: number };
 
@@ -70,17 +68,17 @@ export default function TakeOrderPage() {
             <ScrollArea className="flex-grow pr-4">
               {categories.map(category => (
                 <TabsContent key={category} value={category} className="mt-0">
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {allMenuItems.filter(item => item.category === category).map(item => (
-                       <Card key={item.id} className="cursor-pointer hover:shadow-lg transition-shadow" onClick={() => addToOrder(item)}>
-                        <CardHeader className="p-0">
-                           <Image src={item.image} alt={item.name} width={400} height={400} className="rounded-t-lg object-cover aspect-square" data-ai-hint={item.aiHint} />
-                        </CardHeader>
-                        <CardContent className="p-3">
-                          <p className="font-semibold text-sm truncate">{item.name}</p>
-                          <p className="text-xs text-primary font-bold">${item.price.toFixed(2)}</p>
-                        </CardContent>
-                      </Card>
+                       <div key={item.id} className="flex items-center justify-between p-3 rounded-lg bg-card border cursor-pointer hover:bg-secondary/50 transition-colors" onClick={() => addToOrder(item)}>
+                          <div>
+                            <p className="font-semibold text-sm">{item.name}</p>
+                            <p className="text-xs text-muted-foreground">${item.price.toFixed(2)}</p>
+                          </div>
+                          <Button size="icon" variant="ghost" className="h-8 w-8">
+                            <PlusCircle className="h-5 w-5 text-primary" />
+                          </Button>
+                      </div>
                     ))}
                   </div>
                 </TabsContent>
@@ -104,22 +102,24 @@ export default function TakeOrderPage() {
               ) : (
                 <div className="space-y-4">
                   {orderItems.map(item => (
-                    <div key={item.id} className="flex items-center gap-4">
-                      <Image src={item.image} alt={item.name} width={48} height={48} className="rounded-md object-cover h-12 w-12" data-ai-hint={item.aiHint}/>
+                    <div key={item.id} className="flex items-center gap-4 text-sm">
                       <div className="flex-grow">
-                        <p className="font-semibold text-sm">{item.name}</p>
+                        <p className="font-semibold">{item.name}</p>
                         <p className="text-xs text-muted-foreground">${item.price.toFixed(2)}</p>
                       </div>
                       <div className="flex items-center gap-2">
-                         <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
+                         <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
                           <MinusCircle className="h-4 w-4" />
                         </Button>
-                        <span className="font-bold text-sm w-4 text-center">{item.quantity}</span>
-                        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+                        <span className="font-bold w-4 text-center">{item.quantity}</span>
+                        <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
                           <PlusCircle className="h-4 w-4" />
                         </Button>
                       </div>
-                       <p className="font-bold text-sm w-12 text-right">${(item.price * item.quantity).toFixed(2)}</p>
+                       <p className="font-bold w-14 text-right">${(item.price * item.quantity).toFixed(2)}</p>
+                       <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => updateQuantity(item.id, 0)}>
+                          <X className="h-4 w-4" />
+                        </Button>
                     </div>
                   ))}
                 </div>
