@@ -1,6 +1,8 @@
+
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   Pagination,
   PaginationContent,
@@ -33,7 +35,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Eye, Calendar as CalendarIcon } from 'lucide-react';
+import { Eye, Calendar as CalendarIcon, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
@@ -105,11 +107,19 @@ export default function OrdersPage() {
 
   return (
     <div className="py-8">
-      <div className="mb-8">
-        <h1 className="font-headline text-3xl font-bold">Order History</h1>
-        <p className="text-muted-foreground">
-          Review past transactions.
-        </p>
+      <div className="mb-8 flex items-center justify-between">
+        <div>
+          <h1 className="font-headline text-3xl font-bold">Order History</h1>
+          <p className="text-muted-foreground">
+            Review past transactions and create new ones.
+          </p>
+        </div>
+        <Button asChild>
+            <Link href="/dashboard/take-order">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                New Order
+            </Link>
+        </Button>
       </div>
       <Card>
         <CardHeader>

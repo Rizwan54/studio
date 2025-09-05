@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -7,7 +8,6 @@ import {
   BookOpen,
   LayoutGrid,
   LogOut,
-  PlusSquare,
   Settings,
   ShoppingCart,
 } from "lucide-react";
@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutGrid, label: "Overview" },
-  { href: "/dashboard/take-order", icon: PlusSquare, label: "Take Order" },
   { href: "/dashboard/menu", icon: BookOpen, label: "Menu" },
   { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders" },
   { href: "/dashboard/reports", icon: BarChart2, label: "Reports" },
@@ -34,6 +33,13 @@ const bottomNavItems = [
 export function DashboardNav() {
   const pathname = usePathname();
 
+  const isActive = (href: string) => {
+    if (href === '/dashboard/orders') {
+        return pathname.startsWith('/dashboard/orders') || pathname.startsWith('/dashboard/take-order');
+    }
+    return pathname.startsWith(href);
+  }
+
   return (
     <>
       <SidebarMenu>
@@ -41,7 +47,7 @@ export function DashboardNav() {
           <SidebarMenuItem key={item.href}>
             <SidebarMenuButton
               asChild
-              isActive={pathname.startsWith(item.href)}
+              isActive={isActive(item.href)}
               className="justify-start"
             >
               <Link href={item.href}>
