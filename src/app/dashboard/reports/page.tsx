@@ -1,57 +1,37 @@
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import Logo from '@/components/logo';
-import { OrderItem } from '@/lib/data';
+import { Order, orderHistory } from '@/lib/data';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
+import { FileText } from 'lucide-react';
 
-type OrderData = {
-  id: string;
-  items: (OrderItem & { quantity: number })[];
-  total: number;
-  date: string;
-};
-
-export default function ReportPage() {
-  const [order, setOrder] = useState<OrderData | null>(null);
-
-  useEffect(() => {
-    const storedOrder = localStorage.getItem('latestOrder');
-    if (storedOrder) {
-      try {
-        const parsedOrder = JSON.parse(storedOrder);
-        setOrder(parsedOrder);
-      } catch (error) {
-        console.error("Failed to parse order data from localStorage", error);
-        setOrder(null);
-      }
-    }
-  }, []);
-
-  const handlePrint = () => {
-    window.print();
-  };
-
+const InvoiceView = ({ order }: { order: Order | null }) => {
   if (!order) {
     return (
-      <div className="flex items-center justify-center h-full py-8">
+      <div className="flex h-full items-center justify-center rounded-lg bg-muted/30">
         <div className="text-center">
-            <h1 className="font-headline text-3xl font-bold">No Recent Order Found</h1>
-            <p className="text-muted-foreground">
-            Go to the "Take Order" page to create a new order.
-            </p>
+            <FileText className="mx-auto h-12 w-12 text-muted-foreground" />
+            <h2 className="mt-4 text-xl font-semibold">Select an Order</h2>
+            <p className="text-muted-foreground">Choose an order from the list to see the invoice.</p>
         </div>
       </div>
     );
   }
 
+  const handlePrint = () => {
+    window.print();
+  };
+
   return (
-    <div className="py-8 max-w-2xl mx-auto">
-       <style>{`
+    <>
+      <style>{`
         @media print {
           body * {
             visibility: hidden;
@@ -64,17 +44,19 @@ export default function ReportPage() {
             left: 0;
             top: 0;
             width: 100%;
+            border: none;
+            box-shadow: none;
           }
           .no-print {
             display: none;
           }
         }
       `}</style>
-      <div className="flex items-center justify-between mb-8 no-print">
+      <div className="flex items-center justify-between mb-4 no-print">
         <div>
-          <h1 className="font-headline text-3xl font-bold">Invoice</h1>
+          <h2 className="font-headline text-2xl font-bold">Invoice #{order.id}</h2>
           <p className="text-muted-foreground">
-            Details for order #{order.id}
+            Details for order placed on {format(new Date(order.date), 'PPP')}
           </p>
         </div>
         <Button onClick={handlePrint}>Print Invoice</Button>
@@ -84,7 +66,7 @@ export default function ReportPage() {
           <div className="flex justify-between items-start">
             <Logo />
             <div className="text-right">
-              <CardTitle className="mb-1">Invoice</CardTitle>
+              <CardTitle className="mb-1 text-3xl font-bold">Invoice</CardTitle>
               <p className="text-sm text-muted-foreground">Order #{order.id}</p>
               <p className="text-sm text-muted-foreground">Date: {format(new Date(order.date), 'PPP')}</p>
             </div>
@@ -113,26 +95,74 @@ export default function ReportPage() {
           </Table>
           <Separator className="my-4" />
           <div className="flex justify-end">
-            <div className="grid gap-2 text-right">
-                <div className="flex items-center justify-between gap-8">
+            <div className="grid gap-2 text-right w-[250px]">
+                <div className="flex items-center justify-between gap-4">
                     <span className="text-muted-foreground">Subtotal</span>
                     <span className="font-medium">${order.total.toFixed(2)}</span>
                 </div>
-                 <div className="flex items-center justify-between gap-8">
+                 <div className="flex items-center justify-between gap-4">
                     <span className="text-muted-foreground">Taxes</span>
                     <span className="font-medium">$0.00</span>
                 </div>
-                 <div className="flex items-center justify-between gap-8 font-bold text-lg">
+                 <div className="flex items-center justify-between gap-4 font-bold text-lg">
                     <span>Total</span>
                     <span>${order.total.toFixed(2)}</span>
                 </div>
             </div>
           </div>
         </CardContent>
-        <CardFooter className="justify-center text-xs text-muted-foreground">
+        <CardFooter className="justify-center text-xs text-muted-foreground pt-6">
           <p>Thank you for your business!</p>
         </CardFooter>
       </Card>
+    </>
+  );
+}
+
+
+export default function ReportPage() {
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+
+  return (
+    <div className="grid grid-cols-12 gap-8 py-8 h-[calc(100vh-theme(spacing.20))]">
+      <div className="col-span-12 lg:col-span-3 h-full flex flex-col">
+          <div className="mb-8">
+            <h1 className="font-headline text-3xl font-bold">Invoices</h1>
+            <p className="text-muted-foreground">
+              Select an order to view the invoice.
+            </p>
+          </div>
+          <Card className="flex-grow flex flex-col">
+            <CardHeader>
+                <CardTitle>Order History</CardTitle>
+                <CardDescription>A list of all past transactions.</CardDescription>
+            </CardHeader>
+            <Separator />
+            <ScrollArea className="flex-grow">
+                <CardContent className="p-0">
+                    <div className="flex flex-col">
+                        {orderHistory.map(order => (
+                            <button 
+                                key={order.id} 
+                                onClick={() => setSelectedOrder(order)}
+                                className={cn(
+                                    "text-left p-4 border-b hover:bg-secondary/50 transition-colors w-full",
+                                    selectedOrder?.id === order.id && "bg-secondary"
+                                )}
+                            >
+                                <p className="font-semibold">{order.id}</p>
+                                <p className="text-sm text-muted-foreground">{format(new Date(order.date), 'PPP')}</p>
+                                <p className="text-sm font-bold mt-1">${order.total.toFixed(2)}</p>
+                            </button>
+                        ))}
+                    </div>
+                </CardContent>
+            </ScrollArea>
+          </Card>
+      </div>
+      <div className="col-span-12 lg:col-span-9 h-full">
+         <InvoiceView order={selectedOrder} />
+      </div>
     </div>
   );
 }
