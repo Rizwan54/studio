@@ -16,7 +16,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   useSidebar,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +27,6 @@ const navItems = [
 
 export function DashboardNav() {
   const pathname = usePathname();
-  const { toggleSidebar } = useSidebar();
 
   const isActive = (href: string) => {
     if (href === '/dashboard/orders') {
@@ -61,19 +59,6 @@ export function DashboardNav() {
           </SidebarMenuItem>
         ))}
       </SidebarMenu>
-
-      <div className="mt-auto">
-        <SidebarMenu>
-           <SidebarMenuItem>
-            <SidebarTrigger asChild className="w-full justify-start">
-               <button>
-                <PanelLeft />
-                <span>Toggle Sidebar</span>
-              </button>
-            </SidebarTrigger>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </div>
     </>
   );
 }
