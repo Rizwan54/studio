@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -63,16 +64,18 @@ export default function TakeOrderPage() {
       id: `ORD-${Date.now()}`
     };
     
-    // For this example, we'll store the order in localStorage to pass it to the report page.
     // In a real app, you'd send this to a server.
+    // For this demo, we'll store it in localStorage to be picked up by the report page.
     localStorage.setItem('latestOrder', JSON.stringify(orderData));
+     // We also set it as the invoice to be viewed immediately after redirect.
+    localStorage.setItem('invoiceOrder', JSON.stringify(orderData));
 
     toast({
       title: "Order Placed",
       description: "The order has been successfully submitted.",
     });
 
-    router.push('/dashboard/reports');
+    router.push('/dashboard/orders');
     
     clearOrder();
   };

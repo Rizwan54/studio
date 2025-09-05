@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Pagination,
   PaginationContent,
@@ -27,60 +28,29 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { orderHistory, Order } from '@/lib/data';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Eye, Calendar as CalendarIcon, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
-import { Input } from '@/components/ui/input';
 
-const OrderDetailsModal = ({ order }: { order: Order }) => (
-  <Dialog>
-    <DialogTrigger asChild>
-      <Button variant="ghost" size="icon">
-        <Eye className="h-4 w-4" />
-      </Button>
-    </DialogTrigger>
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>Order Details</DialogTitle>
-      </DialogHeader>
-      <div>
-        <div className="mb-4">
-          <p><strong>Order ID:</strong> {order.id}</p>
-          <p><strong>Date:</strong> {format(new Date(order.date), 'MMMM dd, yyyy')}</p>
-          <p><strong>Total:</strong> ${order.total.toFixed(2)}</p>
-        </div>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Item</TableHead>
-              <TableHead className="text-right">Quantity</TableHead>
-              <TableHead className="text-right">Price</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {order.items.map((item) => (
-              <TableRow key={item.id}>
-                <TableCell>{item.name}</TableCell>
-                <TableCell className="text-right">{item.quantity}</TableCell>
-                <TableCell className="text-right">${item.price.toFixed(2)}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    </DialogContent>
-  </Dialog>
-);
+
+const OrderActions = ({ order }: { order: Order }) => {
+    const router = useRouter();
+
+    const viewInvoice = () => {
+        localStorage.setItem('invoiceOrder', JSON.stringify(order));
+        router.push('/dashboard/reports');
+    }
+
+    return (
+        <Button variant="ghost" size="icon" onClick={viewInvoice}>
+            <Eye className="h-4 w-4" />
+        </Button>
+    )
+}
+
 
 export default function OrdersPage() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -174,7 +144,7 @@ export default function OrdersPage() {
                   <TableCell>{format(new Date(order.date), 'dd/MM/yyyy')}</TableCell>
                   <TableCell>${order.total.toFixed(2)}</TableCell>
                   <TableCell>
-                    <OrderDetailsModal order={order} />
+                    <OrderActions order={order} />
                   </TableCell>
                 </TableRow>
               ))}

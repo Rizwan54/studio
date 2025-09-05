@@ -22,7 +22,6 @@ const navItems = [
   { href: "/dashboard", icon: LayoutGrid, label: "Overview" },
   { href: "/dashboard/menu", icon: BookOpen, label: "Menu" },
   { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders" },
-  { href: "/dashboard/reports", icon: BarChart2, label: "Reports" },
 ];
 
 const bottomNavItems = [
@@ -35,7 +34,9 @@ export function DashboardNav() {
 
   const isActive = (href: string) => {
     if (href === '/dashboard/orders') {
-        return pathname.startsWith('/dashboard/orders') || pathname.startsWith('/dashboard/take-order');
+        return pathname.startsWith('/dashboard/orders') || 
+               pathname.startsWith('/dashboard/take-order') ||
+               pathname.startsWith('/dashboard/reports');
     }
     return pathname.startsWith(href);
   }
