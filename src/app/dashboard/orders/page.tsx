@@ -20,6 +20,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select';
+import {
   Table,
   TableBody,
   TableCell,
@@ -29,6 +36,7 @@ import {
 } from '@/components/ui/table';
 import { orderHistory, Order } from '@/lib/data';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { Eye, Calendar as CalendarIcon, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -55,13 +63,19 @@ const OrderActions = ({ order }: { order: Order }) => {
 export default function OrdersPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>();
+  const [orderTypeFilter, setOrderTypeFilter] = useState<'all' | 'Online' | 'Shop'>('all');
   const itemsPerPage = 5;
 
-  const filteredOrders = selectedDate
+  const dateFilteredOrders = selectedDate
     ? orderHistory.filter(
         (order) => format(new Date(order.date), 'yyyy-MM-dd') === format(selectedDate, 'yyyy-MM-dd')
       )
     : orderHistory;
+
+  const filteredOrders = orderTypeFilter === 'all'
+    ? dateFilteredOrders
+    : dateFilteredOrders.filter(order => order.type === orderTypeFilter);
+
 
   const totalPages = Math.ceil(filteredOrders.length / itemsPerPage);
   const paginatedOrders = filteredOrders.slice(
@@ -100,6 +114,7 @@ export default function OrdersPage() {
                 A log of all completed and past orders.
               </CardDescription>
             </div>
+            <div className="flex gap-2">
              <Popover>
               <PopoverTrigger asChild>
                 <Button
@@ -113,7 +128,7 @@ export default function OrdersPage() {
                   {selectedDate ? format(selectedDate, "PPP") : <span>Filter by date</span>}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
+              <PopoverContent className="w-auto p-0" align="end">
                 <Calendar
                   mode="single"
                   selected={selectedDate}
@@ -125,6 +140,17 @@ export default function OrdersPage() {
                 />
               </PopoverContent>
             </Popover>
+            <Select onValueChange={(value) => setOrderTypeFilter(value as any)} defaultValue="all">
+                <SelectTrigger className="w-[180px]">
+                    <SelectValue placeholder="Filter by type" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="all">All Orders</SelectItem>
+                    <SelectItem value="Online">Online Orders</SelectItem>
+                    <SelectItem value="Shop">Shop Orders</SelectItem>
+                </SelectContent>
+            </Select>
+            </div>
           </div>
         </CardHeader>
         <CardContent>
@@ -132,6 +158,7 @@ export default function OrdersPage() {
             <TableHeader>
               <TableRow>
                 <TableHead>Order ID</TableHead>
+                <TableHead>Type</TableHead>
                 <TableHead>Date</TableHead>
                 <TableHead>Total</TableHead>
                 <TableHead><span className="sr-only">Details</span></TableHead>
@@ -141,6 +168,9 @@ export default function OrdersPage() {
               {paginatedOrders.map((order) => (
                 <TableRow key={order.id}>
                   <TableCell className="font-medium">{order.id}</TableCell>
+                   <TableCell>
+                    <Badge variant={order.type === 'Online' ? 'default' : 'secondary'}>{order.type}</Badge>
+                  </TableCell>
                   <TableCell>{format(new Date(order.date), 'dd/MM/yyyy')}</TableCell>
                   <TableCell>${order.total.toFixed(2)}</TableCell>
                   <TableCell>
