@@ -8,7 +8,7 @@ export default function Logo() {
       className="flex items-center gap-2"
     >
       <UtensilsCrossed className="h-6 w-6 text-primary" />
-      <span className="font-headline text-xl font-bold group-data-[[data-collapsible=icon]]:hidden">
+      <span className="font-headline text-xl font-bold group-data-[[data-collapsible=icon]]:hidden group-data-[state=collapsed]:hidden">
         Cafe Central
       </span>
     </Link>
