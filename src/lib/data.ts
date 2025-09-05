@@ -75,7 +75,13 @@ export const orderHistory: Order[] = [
     { id: 'ORD004', customerName: 'Diana Prince', items: [{id: 3, name: 'Veggie Delight Burger', quantity: 1, price: 8.99}], total: 8.99, status: 'Completed', date: '2023-10-26' },
     { id: 'ORD005', customerName: 'Ethan Hunt', items: [{id: 5, name: 'Chicken Fried Rice', quantity: 1, price: 11.00}], total: 11.00, status: 'Completed', date: '2023-10-26' },
     { id: 'ORD006', customerName: 'Fiona Glenanne', items: [{id: 7, name: 'Chicken Shawarma Wrap', quantity: 1, price: 8.50}], total: 8.50, status: 'Cancelled', date: '2023-10-25' },
-    { id: 'ORD007', customerName: 'George Costanza', items: [{id: 6, name: 'Spicy Ramen Bowl', quantity: 1, price: 13.00}, {id: 12, name: 'Iced Tea', quantity: 1, price: 2.50}], total: 15.50, status: 'Completed', date: '2023-10-25' },
+    { id: 'ORD007', customerName: 'George Costanza', items: [{id: 6, name: 'Spicy Ramen Bowl', quantity: 1, price: 13.00}], total: 13.00, status: 'Completed', date: '2023-10-25' },
+    { id: 'ORD008', customerName: 'Harvey Dent', items: [{id: 1, name: 'Classic Beef Burger', quantity: 2, price: 9.99}], total: 19.98, status: 'Completed', date: '2023-10-24' },
+    { id: 'ORD009', customerName: 'Ivy Pepper', items: [{id: 10, name: 'Pan-Fried Veg Momos', quantity: 1, price: 7.99}], total: 7.99, status: 'Completed', date: '2023-10-24' },
+    { id: 'ORD010', customerName: 'Jack Napier', items: [{id: 2, name: 'Spicy Chicken Burger', quantity: 1, price: 10.99}], total: 10.99, status: 'Completed', date: '2023-10-23' },
+    { id: 'ORD011', customerName: 'Kyle Rayner', items: [{id: 8, name: 'Beef Shawarma Platter', quantity: 1, price: 14.00}], total: 14.00, status: 'Completed', date: '2023-10-22' },
+    { id: 'ORD012', customerName: 'Lois Lane', items: [{id: 4, name: 'Pad Thai Noodles', quantity: 1, price: 12.50}, {id: 9, name: 'Steamed Chicken Momos', quantity: 1, price: 7.99}], total: 20.49, status: 'Completed', date: '2023-10-21' },
+    { id: 'ORD013', customerName: 'Matt Murdock', items: [{id: 1, name: 'Classic Beef Burger', quantity: 1, price: 9.99}], total: 9.99, status: 'Completed', date: '2023-10-20' },
 ];
 
 export const calendarSales: { [date: string]: { sales: number; trend: number } } = {
