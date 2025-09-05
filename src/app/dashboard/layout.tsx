@@ -22,7 +22,7 @@ export default function DashboardLayout({
         <SidebarHeader>
           <Logo />
         </SidebarHeader>
-        <SidebarContent className="p-2">
+        <SidebarContent className="flex flex-col p-2">
           <DashboardNav />
         </SidebarContent>
       </Sidebar>

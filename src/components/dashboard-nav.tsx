@@ -9,21 +9,23 @@ import {
   LogOut,
   Settings,
   ShoppingCart,
-  PanelLeft,
 } from "lucide-react";
 import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  useSidebar,
 } from "@/components/ui/sidebar";
-import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutGrid, label: "Overview", tooltip: "Overview" },
   { href: "/dashboard/menu", icon: BookOpen, label: "Menu", tooltip: "Menu" },
   { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders", tooltip: "Orders" },
 ];
+
+const bottomNavItems = [
+    { href: "/dashboard/settings", icon: Settings, label: "Settings", tooltip: "Settings" },
+    { href: "/login", icon: LogOut, label: "Logout", tooltip: "Logout" },
+]
 
 export function DashboardNav() {
   const pathname = usePathname();
@@ -59,6 +61,25 @@ export function DashboardNav() {
           </SidebarMenuItem>
         ))}
       </SidebarMenu>
+      <div>
+        <SidebarMenu>
+            {bottomNavItems.map((item) => (
+            <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                asChild
+                isActive={isActive(item.href)}
+                className="justify-start"
+                tooltip={item.tooltip}
+                >
+                <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.label}</span>
+                </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            ))}
+        </SidebarMenu>
+      </div>
     </>
   );
 }
