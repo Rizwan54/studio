@@ -9,11 +9,14 @@ import {
   LogOut,
   Settings,
   ShoppingCart,
+  PanelLeft,
 } from "lucide-react";
 import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  useSidebar,
+  SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
 
@@ -23,13 +26,9 @@ const navItems = [
   { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders", tooltip: "Orders" },
 ];
 
-const bottomNavItems = [
-  { href: "#", icon: Settings, label: "Settings", tooltip: "Settings" },
-  { href: "/", icon: LogOut, label: "Log Out", tooltip: "Log Out" },
-];
-
 export function DashboardNav() {
   const pathname = usePathname();
+  const { toggleSidebar } = useSidebar();
 
   const isActive = (href: string) => {
     if (href === '/dashboard/orders') {
@@ -45,7 +44,7 @@ export function DashboardNav() {
 
   return (
     <>
-      <SidebarMenu>
+      <SidebarMenu className="flex-1">
         {navItems.map((item) => (
           <SidebarMenuItem key={item.href}>
             <SidebarMenuButton
@@ -65,16 +64,14 @@ export function DashboardNav() {
 
       <div className="mt-auto">
         <SidebarMenu>
-          {bottomNavItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <SidebarMenuButton asChild className={cn("justify-start", item.href === "/" && "text-destructive hover:bg-destructive/10")}  tooltip={item.tooltip}>
-                <Link href={item.href}>
-                  <item.icon />
-                  <span>{item.label}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+           <SidebarMenuItem>
+            <SidebarTrigger asChild className="w-full justify-start">
+               <button>
+                <PanelLeft />
+                <span>Toggle Sidebar</span>
+              </button>
+            </SidebarTrigger>
+          </SidebarMenuItem>
         </SidebarMenu>
       </div>
     </>
