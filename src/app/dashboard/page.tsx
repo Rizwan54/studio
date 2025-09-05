@@ -15,8 +15,8 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { weeklySales, monthlySales, yearlySales, calendarSales } from '@/lib/data';
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, LabelList } from 'recharts';
+import { weeklySales, monthlySales, yearlySales, calendarSales, dailySalesByMonth } from '@/lib/data';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, LabelList, Tooltip } from 'recharts';
 import type { ChartConfig } from '@/components/ui/chart';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
@@ -27,14 +27,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-
-type TimeFrame = 'weekly' | 'monthly' | 'yearly';
-
-const chartData: { [key in TimeFrame]: any[] } = {
-  weekly: weeklySales,
-  monthly: monthlySales,
-  yearly: yearlySales,
-};
 
 const chartConfig = {
   sales: {
@@ -49,16 +41,11 @@ const todaysData = calendarSales['2024-07-22'] ?? { sales: 1890.50, trend: 20.1,
 
 
 export default function Dashboard() {
-  const [timeFrame, setTimeFrame] = useState<TimeFrame>('weekly');
+  const availableMonths = Object.keys(dailySalesByMonth);
+  const [selectedMonth, setSelectedMonth] = useState<string>(availableMonths[0]);
 
-  const currentData = chartData[timeFrame];
+  const currentData = dailySalesByMonth[selectedMonth] || [];
 
-  const getXAxisFormatter = (value: string) => {
-    if (timeFrame === 'yearly') return value.slice(0, 3);
-    if (timeFrame === 'monthly') return value;
-    return value.slice(0, 3);
-  };
-  
   const getLabelFormatter = (value: number) => {
      if (value > 1000) {
         return `$${(value / 1000).toFixed(1)}k`;
@@ -76,7 +63,7 @@ export default function Dashboard() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Online Orders</CardTitle>
@@ -118,17 +105,17 @@ export default function Dashboard() {
                     <div>
                         <CardTitle className="font-headline">Sales Report</CardTitle>
                         <CardDescription>
-                            A visual summary of sales over time.
+                            Daily sales for {selectedMonth}.
                         </CardDescription>
                     </div>
-                     <Select value={timeFrame} onValueChange={(value) => setTimeFrame(value as TimeFrame)}>
-                        <SelectTrigger className="w-[120px]">
+                     <Select value={selectedMonth} onValueChange={setSelectedMonth}>
+                        <SelectTrigger className="w-[180px]">
                             <SelectValue placeholder="Select period" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="weekly">Weekly</SelectItem>
-                            <SelectItem value="monthly">Monthly</SelectItem>
-                            <SelectItem value="yearly">Yearly</SelectItem>
+                            {availableMonths.map(month => (
+                                <SelectItem key={month} value={month}>{month}</SelectItem>
+                            ))}
                         </SelectContent>
                     </Select>
                 </CardHeader>
@@ -141,21 +128,21 @@ export default function Dashboard() {
                     >
                         <CartesianGrid vertical={false} />
                         <XAxis
-                        dataKey="name"
-                        tickLine={false}
-                        tickMargin={10}
-                        axisLine={false}
-                        tickFormatter={getXAxisFormatter}
+                          dataKey="day"
+                          tickLine={false}
+                          tickMargin={10}
+                          axisLine={false}
+                          tickFormatter={(value) => value.toString()}
                         />
                         <YAxis
-                        tickLine={false}
-                        axisLine={false}
-                        tickMargin={10}
-                        tickFormatter={(value) => `$${value / 1000}k`}
+                          tickLine={false}
+                          axisLine={false}
+                          tickMargin={10}
+                          tickFormatter={(value) => `$${value / 1000}k`}
                         />
-                        <ChartTooltip
-                        cursor={false}
-                        content={<ChartTooltipContent indicator="dot" />}
+                        <Tooltip
+                          cursor={false}
+                          content={<ChartTooltipContent indicator="dot" />}
                         />
                         <Bar dataKey="sales" fill="var(--color-sales)" radius={[8, 8, 0, 0]}>
                             <LabelList 

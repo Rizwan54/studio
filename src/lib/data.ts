@@ -109,3 +109,16 @@ export const calendarSales: { [date: string]: { sales: number; trend: number, or
   '2024-07-17': { sales: 1100.75, trend: -21.4, orders: 38, topItem: 'Chicken Fried Rice' },
   '2024-07-22': { sales: 1800.00, trend: 25.0, orders: 65, topItem: 'Pad Thai Noodles' },
 };
+
+function generateDailySales(days: number): { day: number; sales: number }[] {
+  return Array.from({ length: days }, (_, i) => ({
+    day: i + 1,
+    sales: Math.floor(Math.random() * (2500 - 800 + 1)) + 800,
+  }));
+}
+
+export const dailySalesByMonth: { [month: string]: { day: number; sales: number }[] } = {
+  'July 2024': generateDailySales(31),
+  'August 2024': generateDailySales(31),
+  'September 2024': generateDailySales(30),
+};
