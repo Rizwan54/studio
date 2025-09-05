@@ -17,9 +17,9 @@ export default function DashboardLayout({
   return (
     <SidebarProvider>
       <Sidebar collapsible="icon">
-        <SidebarRail />
         <SidebarHeader>
           <Logo />
+          <SidebarRail />
         </SidebarHeader>
         <SidebarContent className="p-2">
           <DashboardNav />

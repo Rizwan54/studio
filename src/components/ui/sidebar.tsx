@@ -287,7 +287,7 @@ const SidebarRail = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<"button">
 >(({ className, ...props }, ref) => {
-  const { toggleSidebar, state } = useSidebar();
+  const { toggleSidebar, state } = useSidebar()
 
   return (
     <button
@@ -297,8 +297,7 @@ const SidebarRail = React.forwardRef<
       onClick={toggleSidebar}
       title="Toggle Sidebar"
       className={cn(
-        "absolute z-20 flex items-center justify-center w-8 h-8 rounded-full bg-background border shadow-sm top-14",
-        "group-data-[side=left]:-right-4 group-data-[side=right]:-left-4",
+        "absolute z-20 flex items-center justify-center w-8 h-8 rounded-full bg-background border shadow-sm top-4 -right-4",
         "data-[state=expanded]:group-data-[side=right]:rotate-180",
         className
       )}
@@ -311,8 +310,8 @@ const SidebarRail = React.forwardRef<
         )}
       />
     </button>
-  );
-});
+  )
+})
 SidebarRail.displayName = "SidebarRail"
 
 const SidebarInset = React.forwardRef<
@@ -360,13 +359,13 @@ const SidebarHeader = React.forwardRef<
       ref={ref}
       data-sidebar="header"
       className={cn(
-        "flex flex-row items-center gap-2 p-2 group-data-[collapsible=icon]:px-3",
+        "relative flex flex-row items-center gap-2 p-2 group-data-[collapsible=icon]:px-3",
         className
       )}
       {...props}
     />
-  );
-});
+  )
+})
 SidebarHeader.displayName = "SidebarHeader"
 
 const SidebarFooter = React.forwardRef<
