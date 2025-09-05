@@ -54,7 +54,6 @@ const OrderDetailsModal = ({ order }: { order: Order }) => (
       <div>
         <div className="mb-4">
           <p><strong>Order ID:</strong> {order.id}</p>
-          <p><strong>Customer:</strong> {order.customerName}</p>
           <p><strong>Date:</strong> {format(new Date(order.date), 'MMMM dd, yyyy')}</p>
           <p><strong>Total:</strong> ${order.total.toFixed(2)}</p>
         </div>
