@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import {
   BarChart2,
   BookOpen,
-  Calendar,
   LayoutGrid,
   LogOut,
+  PlusSquare,
   Settings,
   ShoppingCart,
 } from "lucide-react";
@@ -20,9 +20,9 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutGrid, label: "Overview" },
+  { href: "/dashboard/take-order", icon: PlusSquare, label: "Take Order" },
   { href: "/dashboard/menu", icon: BookOpen, label: "Menu" },
   { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders" },
-  { href: "/dashboard/calendar", icon: Calendar, label: "Calendar" },
   { href: "#", icon: BarChart2, label: "Reports" },
 ];
 
@@ -41,7 +41,7 @@ export function DashboardNav() {
           <SidebarMenuItem key={item.href}>
             <SidebarMenuButton
               asChild
-              isActive={pathname === item.href}
+              isActive={pathname.startsWith(item.href)}
               className="justify-start"
             >
               <Link href={item.href}>
