@@ -29,7 +29,7 @@ export default function Home() {
         <div className="container flex h-16 items-center justify-between">
           <Logo />
           <Button asChild variant="outline">
-            <Link href="/dashboard">
+            <Link href="/login">
               Admin Dashboard
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
