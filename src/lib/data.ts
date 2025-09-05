@@ -1,3 +1,4 @@
+
 export type MenuItem = {
   id: number;
   name: string;
@@ -55,7 +56,7 @@ export const popularCombos = [
     { name: 'Momo Madness', items: ['Steamed Chicken Momos', 'Iced Tea'], price: 10.99, image: 'https://picsum.photos/600/400?random=13', aiHint: 'momo combo' },
 ];
 
-export const salesData = [
+export const weeklySales = [
   { name: 'Mon', sales: 4000 },
   { name: 'Tue', sales: 3000 },
   { name: 'Wed', sales: 2000 },
@@ -64,6 +65,23 @@ export const salesData = [
   { name: 'Sat', sales: 2390 },
   { name: 'Sun', sales: 3490 },
 ];
+
+export const monthlySales = [
+  { name: 'Week 1', sales: 18560 },
+  { name: 'Week 2', sales: 21340 },
+  { name: 'Week 3', sales: 17450 },
+  { name: 'Week 4', sales: 23480 },
+];
+
+export const yearlySales = [
+    { name: 'January', sales: 85000 },
+    { name: 'February', sales: 92000 },
+    { name: 'March', sales: 105000 },
+    { name: 'April', sales: 98000 },
+    { name: 'May', sales: 112000 },
+    { name: 'June', sales: 120000 },
+];
+
 
 export const activeOrders: Order[] = [
     { id: 'ORD001', customerName: 'Alice Johnson', items: [{id: 1, name: 'Classic Beef Burger', quantity: 1, price: 9.99}, {id: 11, name: 'Coke', quantity: 1, price: 2.99}], total: 12.98, status: 'Preparing', date: '2023-10-27' },

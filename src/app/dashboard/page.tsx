@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from 'react';
 import { DollarSign, ShoppingCart, Users, TrendingUp, Utensils, Zap } from 'lucide-react';
 import {
   Card,
@@ -14,11 +15,26 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from '@/components/ui/chart';
-import { salesData, calendarSales } from '@/lib/data';
+import { weeklySales, monthlySales, yearlySales, calendarSales } from '@/lib/data';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, LabelList } from 'recharts';
 import type { ChartConfig } from '@/components/ui/chart';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+
+type TimeFrame = 'weekly' | 'monthly' | 'yearly';
+
+const chartData: { [key in TimeFrame]: any[] } = {
+  weekly: weeklySales,
+  monthly: monthlySales,
+  yearly: yearlySales,
+};
 
 const chartConfig = {
   sales: {
@@ -33,6 +49,24 @@ const todaysData = calendarSales['2024-07-22'] ?? { sales: 1890.50, trend: 20.1,
 
 
 export default function Dashboard() {
+  const [timeFrame, setTimeFrame] = useState<TimeFrame>('weekly');
+
+  const currentData = chartData[timeFrame];
+
+  const getXAxisFormatter = (value: string) => {
+    if (timeFrame === 'yearly') return value.slice(0, 3);
+    if (timeFrame === 'monthly') return value;
+    return value.slice(0, 3);
+  };
+  
+  const getLabelFormatter = (value: number) => {
+     if (value > 1000) {
+        return `$${(value / 1000).toFixed(1)}k`;
+     }
+     return `$${value}`;
+  }
+
+
   return (
     <div className="flex flex-col gap-8 py-8">
       <div>
@@ -94,17 +128,29 @@ export default function Dashboard() {
      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-9">
             <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">Weekly Sales Report</CardTitle>
-                    <CardDescription>
-                    A visual summary of sales over the past week.
-                    </CardDescription>
+                <CardHeader className="flex-row items-center justify-between">
+                    <div>
+                        <CardTitle className="font-headline">Sales Report</CardTitle>
+                        <CardDescription>
+                            A visual summary of sales over time.
+                        </CardDescription>
+                    </div>
+                     <Select value={timeFrame} onValueChange={(value) => setTimeFrame(value as TimeFrame)}>
+                        <SelectTrigger className="w-[120px]">
+                            <SelectValue placeholder="Select period" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="weekly">Weekly</SelectItem>
+                            <SelectItem value="monthly">Monthly</SelectItem>
+                            <SelectItem value="yearly">Yearly</SelectItem>
+                        </SelectContent>
+                    </Select>
                 </CardHeader>
                 <CardContent className="pl-2">
                     <ChartContainer config={chartConfig} className="h-[350px] w-full">
                     <BarChart
                         accessibilityLayer
-                        data={salesData}
+                        data={currentData}
                         margin={{ top: 20, left: 10, right: 10, bottom: 10 }}
                     >
                         <CartesianGrid vertical={false} />
@@ -113,7 +159,7 @@ export default function Dashboard() {
                         tickLine={false}
                         tickMargin={10}
                         axisLine={false}
-                        tickFormatter={(value) => value.slice(0, 3)}
+                        tickFormatter={getXAxisFormatter}
                         />
                         <YAxis
                         tickLine={false}
@@ -130,7 +176,7 @@ export default function Dashboard() {
                                 dataKey="sales" 
                                 position="top" 
                                 offset={10} 
-                                formatter={(value: number) => `$${value.toLocaleString()}`}
+                                formatter={getLabelFormatter}
                                 className="fill-foreground font-medium text-xs"
                             />
                         </Bar>
