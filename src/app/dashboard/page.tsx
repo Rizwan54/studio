@@ -191,10 +191,6 @@ export default function Dashboard() {
                             </div>
                         </div>
                     </div>
-                    <Separator />
-                    <Button className="w-full" variant="outline">
-                        <Zap className="mr-2 h-4 w-4" /> Suggest Promotion
-                    </Button>
                 </CardContent>
             </Card>
         </div>
