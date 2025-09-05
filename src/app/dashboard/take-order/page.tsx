@@ -11,11 +11,15 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Label } from '@/components/ui/label';
 
 type OrderItem = MenuItemType & { quantity: number };
+type OrderType = 'Online' | 'Shop';
 
 export default function TakeOrderPage() {
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
+  const [orderType, setOrderType] = useState<OrderType>('Shop');
   const router = useRouter();
   const { toast } = useToast();
 
@@ -61,7 +65,10 @@ export default function TakeOrderPage() {
       items: orderItems,
       total: orderTotal,
       date: new Date().toISOString(),
-      id: `ORD-${Date.now()}`
+      id: `ORD-${Date.now()}`,
+      type: orderType,
+      // In a real app, customer name would be dynamic
+      customerName: `${orderType} Customer`, 
     };
     
     // In a real app, you'd send this to a server.
@@ -72,7 +79,7 @@ export default function TakeOrderPage() {
 
     toast({
       title: "Order Placed",
-      description: "The order has been successfully submitted.",
+      description: `A new ${orderType.toLowerCase()} order has been successfully submitted.`,
     });
 
     router.push('/dashboard/orders');
@@ -159,6 +166,18 @@ export default function TakeOrderPage() {
           </ScrollArea>
            <Separator />
           <CardFooter className="p-4 flex flex-col gap-4">
+            <div className="w-full grid gap-2">
+                <Label htmlFor="order-type">Order Type</Label>
+                 <Select value={orderType} onValueChange={(value: OrderType) => setOrderType(value)}>
+                    <SelectTrigger id="order-type">
+                        <SelectValue placeholder="Select order type" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="Shop">Shop Order</SelectItem>
+                        <SelectItem value="Online">Online Order</SelectItem>
+                    </SelectContent>
+                </Select>
+            </div>
              <div className="w-full flex justify-between items-center font-bold text-lg">
                 <span>Total</span>
                 <span>${orderTotal.toFixed(2)}</span>
