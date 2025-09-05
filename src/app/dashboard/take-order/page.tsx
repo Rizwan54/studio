@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { MinusCircle, PlusCircle, X } from 'lucide-react';
 import { allMenuItems, MenuItem as MenuItemType } from '@/lib/data';
 import { Button } from '@/components/ui/button';
@@ -8,11 +9,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription }
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useToast } from '@/hooks/use-toast';
 
 type OrderItem = MenuItemType & { quantity: number };
 
 export default function TakeOrderPage() {
   const [orderItems, setOrderItems] = useState<OrderItem[]>([]);
+  const router = useRouter();
+  const { toast } = useToast();
 
   const categories = [...new Set(allMenuItems.map(item => item.category))];
 
@@ -47,6 +51,30 @@ export default function TakeOrderPage() {
 
   const clearOrder = () => {
     setOrderItems([]);
+  };
+
+  const placeOrder = () => {
+    if (orderItems.length === 0) return;
+
+    const orderData = {
+      items: orderItems,
+      total: orderTotal,
+      date: new Date().toISOString(),
+      id: `ORD-${Date.now()}`
+    };
+    
+    // For this example, we'll store the order in localStorage to pass it to the report page.
+    // In a real app, you'd send this to a server.
+    localStorage.setItem('latestOrder', JSON.stringify(orderData));
+
+    toast({
+      title: "Order Placed",
+      description: "The order has been successfully submitted.",
+    });
+
+    router.push('/dashboard/reports');
+    
+    clearOrder();
   };
 
   return (
@@ -134,7 +162,7 @@ export default function TakeOrderPage() {
             </div>
              <div className="w-full grid grid-cols-2 gap-2">
                 <Button variant="outline" onClick={clearOrder} disabled={orderItems.length === 0}>Clear</Button>
-                <Button disabled={orderItems.length === 0}>Place Order</Button>
+                <Button onClick={placeOrder} disabled={orderItems.length === 0}>Place Order</Button>
             </div>
           </CardFooter>
         </Card>

@@ -23,7 +23,7 @@ const navItems = [
   { href: "/dashboard/take-order", icon: PlusSquare, label: "Take Order" },
   { href: "/dashboard/menu", icon: BookOpen, label: "Menu" },
   { href: "/dashboard/orders", icon: ShoppingCart, label: "Orders" },
-  { href: "#", icon: BarChart2, label: "Reports" },
+  { href: "/dashboard/reports", icon: BarChart2, label: "Reports" },
 ];
 
 const bottomNavItems = [
