@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { Calendar as CalendarIcon, DollarSign, TrendingUp, TrendingDown } from 'lucide-react';
+import { Calendar as CalendarIcon, DollarSign, TrendingUp, TrendingDown, ShoppingCart, Award } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { calendarSales } from '@/lib/data';
@@ -23,12 +23,12 @@ export default function CalendarPage() {
 
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <Card className="lg:col-span-2">
-          <CardContent className="p-0">
+          <CardContent className="p-0 flex justify-center">
             <Calendar
               mode="single"
               selected={date}
               onSelect={setDate}
-              className="flex justify-center w-full"
+              className="w-full"
               modifiers={{
                 highlighted: Object.keys(calendarSales).map(d => new Date(d)),
               }}
@@ -39,7 +39,7 @@ export default function CalendarPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="font-headline">
               {date ? format(date, 'MMMM dd, yyyy') : 'Select a date'}
@@ -48,28 +48,50 @@ export default function CalendarPage() {
           </CardHeader>
           <CardContent>
             {salesInfo ? (
-              <div className="space-y-4">
-                <div className="flex items-center">
-                  <DollarSign className="h-5 w-5 text-muted-foreground mr-3" />
-                  <div>
+              <div className="space-y-6">
+                <div className="flex items-start">
+                  <div className="bg-primary/10 text-primary p-3 rounded-md">
+                    <DollarSign className="h-6 w-6" />
+                  </div>
+                  <div className="ml-4">
                     <p className="text-sm text-muted-foreground">Total Sales</p>
-                    <p className="text-lg font-bold">${salesInfo.sales.toFixed(2)}</p>
+                    <p className="text-xl font-bold">${salesInfo.sales.toFixed(2)}</p>
                   </div>
                 </div>
-                <div className="flex items-center">
-                  {salesInfo.trend >= 0 ? (
-                    <TrendingUp className="h-5 w-5 text-green-500 mr-3" />
-                  ) : (
-                    <TrendingDown className="h-5 w-5 text-red-500 mr-3" />
-                  )}
-                  <div>
+                <div className="flex items-start">
+                   <div className={cn('p-3 rounded-md', salesInfo.trend >= 0 ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600')}>
+                    {salesInfo.trend >= 0 ? (
+                      <TrendingUp className="h-6 w-6" />
+                    ) : (
+                      <TrendingDown className="h-6 w-6" />
+                    )}
+                  </div>
+                  <div className="ml-4">
                     <p className="text-sm text-muted-foreground">Sales Trend</p>
                     <p className={cn(
-                      'text-lg font-bold',
-                      salesInfo.trend >= 0 ? 'text-green-500' : 'text-red-500'
+                      'text-xl font-bold',
+                      salesInfo.trend >= 0 ? 'text-green-600' : 'text-red-600'
                     )}>
                       {salesInfo.trend > 0 && '+'}{salesInfo.trend.toFixed(1)}%
                     </p>
+                  </div>
+                </div>
+                 <div className="flex items-start">
+                  <div className="bg-secondary text-secondary-foreground p-3 rounded-md">
+                    <ShoppingCart className="h-6 w-6" />
+                  </div>
+                  <div className="ml-4">
+                    <p className="text-sm text-muted-foreground">Total Orders</p>
+                    <p className="text-xl font-bold">{salesInfo.orders}</p>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                   <div className="bg-accent/20 text-accent p-3 rounded-md">
+                    <Award className="h-6 w-6" />
+                  </div>
+                  <div className="ml-4">
+                    <p className="text-sm text-muted-foreground">Top Item</p>
+                    <p className="text-xl font-bold">{salesInfo.topItem}</p>
                   </div>
                 </div>
               </div>
