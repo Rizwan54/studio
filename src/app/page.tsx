@@ -40,11 +40,10 @@ export default function Home() {
         <section className="bg-secondary/30 py-20 text-center sm:py-32">
           <div className="container">
             <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              Your Cozy Corner, Perfected.
+              Authentic Flavors, Straight from the Wok.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-              Experience the warmth of freshly brewed coffee and the delight of
-              our handcrafted meals. Welcome to your home away from home.
+              Experience the sizzle and aroma of freshly cooked Asian cuisine, made with passion and the finest ingredients.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
               <Button size="lg">Order Online</Button>
@@ -108,7 +107,7 @@ export default function Home() {
       </main>
       <footer className="bg-muted/50">
         <div className="container py-8 text-center text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Cafe Central. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Hungry Wok. All rights reserved.</p>
         </div>
       </footer>
     </div>

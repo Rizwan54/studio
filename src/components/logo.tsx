@@ -10,7 +10,7 @@ export default function Logo() {
     >
       <UtensilsCrossed className="h-6 w-6 text-primary" />
       <span className="font-headline text-xl font-bold group-data-[state=collapsed]:hidden">
-        Cafe Central
+        Hungry Wok
       </span>
     </Link>
   );

@@ -29,10 +29,10 @@ export default function LoginPage() {
        <div className="relative hidden lg:flex flex-col items-center justify-center bg-background p-10 text-white">
         <Image
           src="https://picsum.photos/1200/1800"
-          alt="Cafe interior"
+          alt="Restaurant interior"
           fill
           className="object-cover"
-          data-ai-hint="cafe interior"
+          data-ai-hint="restaurant interior"
         />
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 text-center">
@@ -40,10 +40,10 @@ export default function LoginPage() {
                 <Logo />
             </div>
             <h1 className="font-headline text-4xl font-bold">
-                Welcome to Cafe Central
+                Welcome to Hungry Wok
             </h1>
             <p className="text-lg text-muted-foreground mt-2">
-                Your cozy corner, perfected.
+                Authentic flavors, straight from the wok.
             </p>
         </div>
       </div>

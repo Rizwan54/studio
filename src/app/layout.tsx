@@ -4,8 +4,8 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Cafe Central',
-  description: 'Your cozy corner for delicious meals and coffee.',
+  title: 'Hungry Wok',
+  description: 'Delicious Asian cuisine, served hot and fresh.',
 };
 
 export default function RootLayout({
