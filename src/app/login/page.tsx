@@ -26,16 +26,8 @@ export default function LoginPage() {
 
   return (
     <div className="w-full min-h-screen grid grid-cols-1 lg:grid-cols-2">
-       <div className="relative hidden lg:flex flex-col items-center justify-center bg-background p-10 text-white">
-        <Image
-          src="https://picsum.photos/1200/1800"
-          alt="Restaurant interior"
-          fill
-          className="object-cover"
-          data-ai-hint="restaurant interior"
-        />
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10 text-center">
+       <div className="hidden lg:flex flex-col items-center justify-center bg-muted p-10">
+        <div className="text-center">
             <div className="mb-4">
                 <Logo />
             </div>
@@ -47,7 +39,7 @@ export default function LoginPage() {
             </p>
         </div>
       </div>
-      <div className="flex items-center justify-center p-6">
+      <div className="flex items-center justify-center p-6 bg-background">
         <Card className="w-full max-w-sm mx-auto">
           <CardHeader className="text-center space-y-2">
             <CardTitle className="font-headline text-2xl">

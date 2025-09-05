@@ -46,8 +46,7 @@ export default function Home() {
               Experience the sizzle and aroma of freshly cooked Asian cuisine, made with passion and the finest ingredients.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
-              <Button size="lg">Order Online</Button>
-              <Button size="lg" variant="ghost" asChild>
+              <Button size="lg" variant="outline" asChild>
                 <Link href="#menu">
                   Explore Menu <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
