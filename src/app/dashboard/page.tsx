@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { DollarSign, ShoppingCart, Users, TrendingUp, Utensils, Zap } from 'lucide-react';
 import {
   Card,
@@ -41,10 +41,40 @@ const todaysData = calendarSales['2024-07-22'] ?? { sales: 1890.50, trend: 20.1,
 
 
 export default function Dashboard() {
-  const availableMonths = Object.keys(dailySalesByMonth);
-  const [selectedMonth, setSelectedMonth] = useState<string>(availableMonths[0]);
+  const salesDataByYearMonth = useMemo(() => {
+    const data: { [year: string]: { [month: string]: any[] } } = {};
+    Object.keys(dailySalesByMonth).forEach(key => {
+      const [month, year] = key.split(' ');
+      if (!data[year]) {
+        data[year] = {};
+      }
+      data[year][month] = dailySalesByMonth[key];
+    });
+    return data;
+  }, []);
 
-  const currentData = dailySalesByMonth[selectedMonth] || [];
+  const availableYears = Object.keys(salesDataByYearMonth);
+  const [selectedYear, setSelectedYear] = useState<string>(availableYears[0] || '');
+  
+  const availableMonths = selectedYear ? Object.keys(salesDataByYearMonth[selectedYear]) : [];
+  const [selectedMonth, setSelectedMonth] = useState<string>(availableMonths[0] || '');
+
+  // Effect to reset month when year changes
+  useState(() => {
+    const newAvailableMonths = selectedYear ? Object.keys(salesDataByYearMonth[selectedYear]) : [];
+    if (!newAvailableMonths.includes(selectedMonth)) {
+      setSelectedMonth(newAvailableMonths[0] || '');
+    }
+  });
+
+
+  const currentData = useMemo(() => {
+    if (selectedYear && selectedMonth) {
+      return salesDataByYearMonth[selectedYear][selectedMonth];
+    }
+    return [];
+  }, [selectedYear, selectedMonth, salesDataByYearMonth]);
+
 
   const getLabelFormatter = (value: number) => {
      if (value > 1000) {
@@ -105,19 +135,35 @@ export default function Dashboard() {
                     <div>
                         <CardTitle className="font-headline">Sales Report</CardTitle>
                         <CardDescription>
-                            Daily sales for {selectedMonth}.
+                            Daily sales for {selectedMonth} {selectedYear}.
                         </CardDescription>
                     </div>
-                     <Select value={selectedMonth} onValueChange={setSelectedMonth}>
-                        <SelectTrigger className="w-[180px]">
-                            <SelectValue placeholder="Select period" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {availableMonths.map(month => (
-                                <SelectItem key={month} value={month}>{month}</SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
+                    <div className="flex gap-2">
+                      <Select value={selectedYear} onValueChange={(year) => {
+                          setSelectedYear(year);
+                          const newMonths = Object.keys(salesDataByYearMonth[year]);
+                          setSelectedMonth(newMonths[0]);
+                      }}>
+                          <SelectTrigger className="w-[120px]">
+                              <SelectValue placeholder="Select year" />
+                          </SelectTrigger>
+                          <SelectContent>
+                              {availableYears.map(year => (
+                                  <SelectItem key={year} value={year}>{year}</SelectItem>
+                              ))}
+                          </SelectContent>
+                      </Select>
+                      <Select value={selectedMonth} onValueChange={setSelectedMonth}>
+                          <SelectTrigger className="w-[150px]">
+                              <SelectValue placeholder="Select month" />
+                          </SelectTrigger>
+                          <SelectContent>
+                              {availableMonths.map(month => (
+                                  <SelectItem key={month} value={month}>{month}</SelectItem>
+                              ))}
+                          </SelectContent>
+                      </Select>
+                    </div>
                 </CardHeader>
                 <CardContent className="pl-2">
                     <ChartContainer config={chartConfig} className="h-[350px] w-full">
